@@ -6,7 +6,7 @@ puts "= parsing SystemVerilog using Yosys-Slang"
 puts "================================================================================"
 
 # TODO: can PRJ be inherited from the shell script?
-set PRJ "r5p_mouse_soc_simple_tangnano9k"
+set PRJ "r5p_mouse_soc_comp_tangnano9k"
 
 set PATH_TCB_RTL "../../submodules/tcb/hdl/rtl"
 set PATH_R5P_RTL "../../hdl/rtl"
@@ -34,8 +34,8 @@ $PATH_TCB_RTL/dev/uart/tcb_dev_uart.sv \
 $PATH_TCB_RTL/lite_dev/uart/tcb_lite_dev_uart.sv \
 $PATH_R5P_RTL/mouse/r5p_mouse.sv \
 $PATH_R5P_RTL/soc/r5p_soc_memory__gowin_inference.sv \
-$PATH_R5P_RTL/soc/r5p_mouse_soc_simple_top.sv \
-$PATH_R5P_RTL/fpga/gowin/r5p_mouse_soc_simple_tangnano9k.sv
+$PATH_R5P_RTL/soc/r5p_mouse_soc_comp_top.sv \
+$PATH_R5P_RTL/fpga/gowin/r5p_mouse_soc_comp_tangnano9k.sv
 
 #hierarchy -top $PRJ
 

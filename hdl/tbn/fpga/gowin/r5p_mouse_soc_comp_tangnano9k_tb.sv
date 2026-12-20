@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////////
-// R5P mouse: testbench for SoC simple on Tang Nano 9k
+// R5P mouse: testbench for SoC compatible on Tang Nano 9k
 ////////////////////////////////////////////////////////////////////////////////
 // Copyright 2022 Iztok Jeras
 //
@@ -16,7 +16,7 @@
 // limitations under the License.
 ///////////////////////////////////////////////////////////////////////////////
 
-module r5p_mouse_soc_simple_tangnano9k_tb ();
+module r5p_mouse_soc_comp_tangnano9k_tb ();
 
     // 27MHz clock
     logic       XTAL_IN = 1'b1;
@@ -32,7 +32,7 @@ module r5p_mouse_soc_simple_tangnano9k_tb ();
 // RTL DUT instance
 ////////////////////////////////////////////////////////////////////////////////
 
-    r5p_mouse_soc_simple_tangnano9k #(
+    r5p_mouse_soc_comp_tangnano9k #(
 
     ) dut (
         // 27MHz clock
@@ -85,4 +85,4 @@ module r5p_mouse_soc_simple_tangnano9k_tb ();
     // copy GPR array from system memory
     assign gpr = dut.soc.mem.mem[dut.soc.MEM_SIZ/4-1 -: 32];
 
-endmodule: r5p_mouse_soc_simple_tangnano9k_tb
+endmodule: r5p_mouse_soc_comp_tangnano9k_tb

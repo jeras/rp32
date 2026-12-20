@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////////
-// R5P mouse: SoC simple for Tang Nano 9k development board
+// R5P mouse: SoC compatible for Tang Nano 9k development board
 //
 // NOTE: details on XPM libraries: ug953-vivado-7series-libraries.pdf
 ////////////////////////////////////////////////////////////////////////////////
@@ -18,7 +18,7 @@
 // limitations under the License.
 ///////////////////////////////////////////////////////////////////////////////
 
-module r5p_mouse_soc_simple_tangnano9k (
+module r5p_mouse_soc_comp_tangnano9k (
     // 27MHz clock
     input  logic       XTAL_IN,
     // buttons
@@ -96,7 +96,7 @@ module r5p_mouse_soc_simple_tangnano9k (
 // R5P SoC instance
 ////////////////////////////////////////////////////////////////////////////////
 
-    r5p_mouse_soc_simple_top #(
+    r5p_mouse_soc_comp_top #(
         .GPIO_DAT  (GPIO_DAT),
         .FIFO_SIZ  (16),        // UART FIFO is based on Gowin RAM16SDP4
         .MEM_SIZ   (2**14)      // 16kB
@@ -127,4 +127,4 @@ module r5p_mouse_soc_simple_tangnano9k (
     end
     endgenerate
 
-endmodule: r5p_mouse_soc_simple_tangnano9k
+endmodule: r5p_mouse_soc_comp_tangnano9k

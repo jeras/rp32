@@ -32,6 +32,7 @@ LQ144P GW1NR-9 PSRAM 64M 16 bits
 
 Based on [Gowin PSRAM Memory Interface HS IP](https://cdn.gowinsemi.com.cn/IPUG943E.pdf),
 the PSRAM device is W955D8MKY-6I.
+W956D8MKY-5I,
 
 A model might be found in Gowin IDE PSRAM controller IP example.
 
@@ -50,3 +51,5 @@ https://github.com/SantaCRC/tutorials
 https://github.com/zf3/psram-tang-nano-9k
 
 https://github.com/calint/tang-nano-9k--riscv--cache-psram
+
+

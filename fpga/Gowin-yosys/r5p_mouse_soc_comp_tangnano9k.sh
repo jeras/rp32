@@ -1,13 +1,13 @@
 #! /bin/bash
 
-PRJ=r5p_mouse_soc_simple_tangnano9k
+PRJ=r5p_mouse_soc_comp_tangnano9k
 
 # using Yosys
 PATH_R5P_RTL=../../hdl/rtl
 yosys --logfile ${PRJ}.syn.log -D YOSYS_STRINGPARAM --commands "synth_gowin -nowidelut -top ${PRJ} -json ${PRJ}.json" \
 $PATH_R5P_RTL/mouse/r5p_mouse.sv \
-$PATH_R5P_RTL/soc/r5p_mouse_soc_simple_top.sv \
-$PATH_R5P_RTL/fpga/gowin/r5p_mouse_soc_simple_tangnano9k.sv
+$PATH_R5P_RTL/soc/r5p_mouse_soc_comp_top.sv \
+$PATH_R5P_RTL/fpga/gowin/r5p_mouse_soc_comp_tangnano9k.sv
 
 # yosys --logfile ${PRJ}.syn.log --tcl-scriptfile ${PRJ}.tcl
 

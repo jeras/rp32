@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////////
-// R5P mouse: testbench for SoC simple
+// R5P mouse: testbench for SoC compatible
 ////////////////////////////////////////////////////////////////////////////////
 // Copyright 2022 Iztok Jeras
 //
@@ -16,7 +16,7 @@
 // limitations under the License.
 ///////////////////////////////////////////////////////////////////////////////
 
-module r5p_mouse_soc_simple_top_tb #(
+module r5p_mouse_soc_comp_top_tb #(
     // constants used across the design in signal range sizing instead of literals
     localparam int unsigned XLEN = 32,
     parameter  int unsigned GLEN = 32,
@@ -39,7 +39,7 @@ module r5p_mouse_soc_simple_top_tb #(
     // system signals
     logic                     clk = 1'b1;  // clock
     logic                     rst = 1'b1;  // reset
-    
+
     // GPIO
     wire logic [GPIO_DAT-1:0] gpio_o;  // output
     wire logic [GPIO_DAT-1:0] gpio_e;  // enable
@@ -52,7 +52,7 @@ module r5p_mouse_soc_simple_top_tb #(
 // RTL DUT instance
 ////////////////////////////////////////////////////////////////////////////////
 
-    r5p_mouse_soc_simple_top #(
+    r5p_mouse_soc_comp_top #(
         // SoC peripherals
         .ENA_GPIO (ENA_GPIO),
         .ENA_UART (ENA_UART),
@@ -65,7 +65,6 @@ module r5p_mouse_soc_simple_top_tb #(
         .IFU_MSK  (IFU_MSK),
         .GPR_ADR  (GPR_ADR),
         // TCB memory (size in bytes, file name)
-        .MEM_ADR  (MEM_ADR),
         .MEM_SIZ  (MEM_SIZ),
         .MEM_FNM  (MEM_FNM)
     ) dut (
@@ -82,7 +81,7 @@ module r5p_mouse_soc_simple_top_tb #(
     );
 
     // UART loopback
-//    assign uart_rxd = uart_txd;
+    assign uart_rxd = uart_txd;
 
     // GPIO loopback
     generate
@@ -90,7 +89,7 @@ module r5p_mouse_soc_simple_top_tb #(
         assign gpio_i[i] = gpio_e[i] ? gpio_o[i] : 1'bz;
         pullup gpio_p     (gpio_i[i]);
     end: gpio_loopback
-    endgenerate  
+    endgenerate
 
 ////////////////////////////////////////////////////////////////////////////////
 // tracing
@@ -133,4 +132,16 @@ module r5p_mouse_soc_simple_top_tb #(
         $finish();
     end
 
-endmodule: r5p_mouse_soc_simple_top_tb
+    // write waveform file
+    initial
+    begin
+`ifdef QUESTA
+        $dumpfile("r5p_mouse_soc_comp_top_tb.vcd");
+        $dumpvars(0);
+`else
+        $dumpfile("r5p_mouse_soc_comp_top_tb.fst");
+        $dumpvars(0);
+`endif
+    end
+
+endmodule: r5p_mouse_soc_comp_top_tb

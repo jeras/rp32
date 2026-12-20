@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////////
-// R5P: Mouse SoC simple (can be compiled with Yosys without Slang)
+// R5P: Mouse SoC compatible (can be compiled with Yosys without Slang)
 ////////////////////////////////////////////////////////////////////////////////
 // Copyright 2022 Iztok Jeras
 //
@@ -16,7 +16,7 @@
 // limitations under the License.
 ///////////////////////////////////////////////////////////////////////////////
 
-module r5p_mouse_soc_simple_top #(
+module r5p_mouse_soc_comp_top #(
     // constants used across the design in signal range sizing instead of literals
     localparam int unsigned   XLEN = 32,
     // SoC peripherals
@@ -66,6 +66,7 @@ module r5p_mouse_soc_simple_top #(
     logic           tcb_cpu_rdy, tcb_mem_rdy, tcb_pb0_rdy;
     logic           tcb_cpu_lck, tcb_mem_lck, tcb_pb0_lck;
     logic           tcb_cpu_wen, tcb_mem_wen, tcb_pb0_wen;
+    logic           tcb_cpu_ren, tcb_mem_ren, tcb_pb0_ren;
     logic [ADR-1:0] tcb_cpu_adr, tcb_mem_adr, tcb_pb0_adr;
     logic [SIZ-1:0] tcb_cpu_siz, tcb_mem_siz, tcb_pb0_siz;
     logic [BYT-1:0] tcb_cpu_byt, tcb_mem_byt, tcb_pb0_byt;
@@ -78,6 +79,7 @@ module r5p_mouse_soc_simple_top #(
     logic [2    -1:0] tcb_dmx_rdy,  tcb_per_rdy;
     logic [2    -1:0] tcb_dmx_lck,  tcb_per_lck;
     logic [2    -1:0] tcb_dmx_wen,  tcb_per_wen;
+    logic [2    -1:0] tcb_dmx_ren,  tcb_per_ren;
     logic [2*ADR-1:0] tcb_dmx_adr,  tcb_per_adr;
     logic [2*SIZ-1:0] tcb_dmx_siz,  tcb_per_siz;
     logic [2*BYT-1:0] tcb_dmx_byt,  tcb_per_byt;
@@ -100,7 +102,7 @@ module r5p_mouse_soc_simple_top #(
         .rst     (rst),
         // TCB system bus (shared by instruction/load/store)
         .tcb_vld (tcb_cpu_vld),
-        .tcb_ren (           ),
+        .tcb_ren (tcb_cpu_ren),
         .tcb_wen (tcb_cpu_wen),
         .tcb_xen (           ),
         .tcb_adr (tcb_cpu_adr),
@@ -111,11 +113,7 @@ module r5p_mouse_soc_simple_top #(
         .tcb_rdy (tcb_cpu_rdy)
     );
 
-    // there are no error conditions
-    assign tcb_cpu_err = 1'b0;
-
-    // there is no backpressure
-    assign tcb_cpu_rdy = 1'b1;
+    assign tcb_cpu_lck = 1'b0;
 
 ////////////////////////////////////////////////////////////////////////////////
 // instruction fetch/load/store TCB interconnect
@@ -135,6 +133,7 @@ module r5p_mouse_soc_simple_top #(
         .mon_req_rdy (tcb_cpu_rdy),
         .mon_req_lck (tcb_cpu_lck),
         .mon_req_wen (tcb_cpu_wen),
+        .mon_req_ren (tcb_cpu_ren),
         .mon_req_adr (tcb_cpu_adr),
         .mon_req_siz (tcb_cpu_siz),
         .mon_req_byt (tcb_cpu_byt),
@@ -159,6 +158,7 @@ module r5p_mouse_soc_simple_top #(
         .sub_req_rdy (tcb_cpu_rdy),
         .sub_req_lck (tcb_cpu_lck),
         .sub_req_wen (tcb_cpu_wen),
+        .sub_req_ren (tcb_cpu_ren),
         .sub_req_adr (tcb_cpu_adr),
         .sub_req_siz (tcb_cpu_siz),
         .sub_req_byt (tcb_cpu_byt),
@@ -170,6 +170,7 @@ module r5p_mouse_soc_simple_top #(
         .man_req_rdy (tcb_dmx_rdy),
         .man_req_lck (tcb_dmx_lck),
         .man_req_wen (tcb_dmx_wen),
+        .man_req_ren (tcb_dmx_ren),
         .man_req_adr (tcb_dmx_adr),
         .man_req_siz (tcb_dmx_siz),
         .man_req_byt (tcb_dmx_byt),
@@ -191,8 +192,10 @@ module r5p_mouse_soc_simple_top #(
         .sub_req_rdy (tcb_dmx_rdy[0]),
         .sub_req_lck (tcb_dmx_lck[0]),
         .sub_req_wen (tcb_dmx_wen[0]),
+        .sub_req_ren (tcb_dmx_ren[0]),
         .sub_req_adr (tcb_dmx_adr[0*ADR+:ADR]),
         .sub_req_siz (tcb_dmx_siz[0*SIZ+:SIZ]),
+        .sub_req_byt (tcb_dmx_siz[0*BYT+:BYT]),
         .sub_req_wdt (tcb_dmx_wdt[0*DAT+:DAT]),
         .sub_rsp_rdt (tcb_dmx_rdt[0*DAT+:DAT]),
         .sub_rsp_err (tcb_dmx_err[0]),
@@ -201,7 +204,9 @@ module r5p_mouse_soc_simple_top #(
         .man_req_rdy (tcb_mem_rdy),
         .man_req_lck (tcb_mem_lck),
         .man_req_wen (tcb_mem_wen),
+        .man_req_ren (tcb_mem_ren),
         .man_req_adr (tcb_mem_adr),
+        .man_req_siz (tcb_mem_siz),
         .man_req_byt (tcb_mem_byt),
         .man_req_wdt (tcb_mem_wdt),
         .man_rsp_rdt (tcb_mem_rdt),
@@ -221,6 +226,7 @@ module r5p_mouse_soc_simple_top #(
         .sub_req_rdy (tcb_dmx_rdy[1]),
         .sub_req_lck (tcb_dmx_lck[1]),
         .sub_req_wen (tcb_dmx_wen[1]),
+        .sub_req_ren (tcb_dmx_ren[1]),
         .sub_req_adr (tcb_dmx_adr[1*ADR+:ADR]),
         .sub_req_siz (tcb_dmx_siz[1*SIZ+:SIZ]),
         .sub_req_byt (tcb_dmx_byt[1*BYT+:BYT]),
@@ -232,6 +238,7 @@ module r5p_mouse_soc_simple_top #(
         .man_req_rdy (tcb_pb0_rdy),
         .man_req_lck (tcb_pb0_lck),
         .man_req_wen (tcb_pb0_wen),
+        .man_req_ren (tcb_pb0_ren),
         .man_req_adr (tcb_pb0_adr),
         .man_req_siz (tcb_pb0_siz),
         .man_req_byt (tcb_pb0_byt),
@@ -254,6 +261,7 @@ module r5p_mouse_soc_simple_top #(
         .mon_req_rdy (tcb_pb0_rdy),
         .mon_req_lck (tcb_pb0_lck),
         .mon_req_wen (tcb_pb0_wen),
+        .mon_req_ren (tcb_pb0_ren),
         .mon_req_adr (tcb_pb0_adr),
         .mon_req_siz (tcb_pb0_siz),
         .mon_req_byt (tcb_pb0_byt),
@@ -279,6 +287,7 @@ module r5p_mouse_soc_simple_top #(
         .sub_req_rdy (tcb_pb0_rdy),
         .sub_req_lck (tcb_pb0_lck),
         .sub_req_wen (tcb_pb0_wen),
+        .sub_req_ren (tcb_pb0_ren),
         .sub_req_adr (tcb_pb0_adr),
         .sub_req_siz (tcb_pb0_siz),
         .sub_req_byt (tcb_pb0_byt),
@@ -290,6 +299,7 @@ module r5p_mouse_soc_simple_top #(
         .man_req_rdy (tcb_per_rdy),
         .man_req_lck (tcb_per_lck),
         .man_req_wen (tcb_per_wen),
+        .man_req_ren (tcb_per_ren),
         .man_req_adr (tcb_per_adr),
         .man_req_siz (tcb_per_siz),
         .man_req_byt (tcb_per_byt),
@@ -306,9 +316,10 @@ module r5p_mouse_soc_simple_top #(
 
     logic tcb_mem_trn;
 
+    assign tcb_mem_rdy = 1'b1;
     assign tcb_mem_trn = tcb_mem_vld & tcb_mem_rdy;
 
-    logic [XLEN-1:0] mem [0:MEM_SIZ/4-1];
+    logic [XLEN-1:0] mem [0:MEM_SIZ/4-1] = '{default: '0};
     initial  $readmemh(MEM_FNM, mem);
 
     logic [MEM_ADR-1:2] mem_adr;  // address
@@ -334,6 +345,8 @@ module r5p_mouse_soc_simple_top #(
         end
     end
 
+    assign tcb_mem_err = 1'b0;
+
 ////////////////////////////////////////////////////////////////////////////////
 // GPIO
 ////////////////////////////////////////////////////////////////////////////////
@@ -358,6 +371,7 @@ module r5p_mouse_soc_simple_top #(
             .sub_req_rdy (tcb_per_rdy[0]),
             .sub_req_lck (tcb_per_lck[0]),
             .sub_req_wen (tcb_per_wen[0]),
+            .sub_req_ren (tcb_per_ren[0]),
             .sub_req_adr (tcb_per_adr[0*ADR+:ADR]),
             .sub_req_siz (tcb_per_siz[0*SIZ+:SIZ]),
             .sub_req_byt (tcb_per_byt[0*BYT+:BYT]),
@@ -381,6 +395,7 @@ module r5p_mouse_soc_simple_top #(
             .sub_req_rdy (tcb_per_rdy[0]),
             .sub_req_lck (tcb_per_lck[0]),
             .sub_req_wen (tcb_per_wen[0]),
+            .sub_req_ren (tcb_per_ren[0]),
             .sub_req_adr (tcb_per_adr[0*ADR+:ADR]),
             .sub_req_siz (tcb_per_siz[0*SIZ+:SIZ]),
             .sub_req_byt (tcb_per_byt[0*BYT+:BYT]),
@@ -433,6 +448,7 @@ module r5p_mouse_soc_simple_top #(
             .sub_req_rdy (tcb_per_rdy[1]),
             .sub_req_lck (tcb_per_lck[1]),
             .sub_req_wen (tcb_per_wen[1]),
+            .sub_req_ren (tcb_per_ren[1]),
             .sub_req_adr (tcb_per_adr[1*ADR+:ADR]),
             .sub_req_siz (tcb_per_siz[1*SIZ+:SIZ]),
             .sub_req_byt (tcb_per_byt[1*BYT+:BYT]),
@@ -457,6 +473,7 @@ module r5p_mouse_soc_simple_top #(
             .sub_req_rdy (tcb_per_rdy[1]),
             .sub_req_lck (tcb_per_lck[1]),
             .sub_req_wen (tcb_per_wen[1]),
+            .sub_req_ren (tcb_per_ren[1]),
             .sub_req_adr (tcb_per_adr[1*ADR+:ADR]),
             .sub_req_siz (tcb_per_siz[1*SIZ+:SIZ]),
             .sub_req_byt (tcb_per_byt[1*BYT+:BYT]),
@@ -472,4 +489,5 @@ module r5p_mouse_soc_simple_top #(
     end: gen_uart_err
     endgenerate
 
-endmodule: r5p_mouse_soc_simple_top
+endmodule: r5p_mouse_soc_comp_top
+
