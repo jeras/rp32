@@ -79,10 +79,34 @@ module r5p_mouse_soc_comp_tangnano9k_tb ();
 // GPR lookup
 ////////////////////////////////////////////////////////////////////////////////
 
-    // GPR array
-    logic [32-1:0] gpr [0:32-1];
+//    // GPR array
+//    logic [32-1:0] gpr [0:32-1];
+//
+//    // copy GPR array from system memory
+//    assign gpr = dut.soc.mem.mem[dut.soc.MEM_SIZ/4-1 -: 32];
 
-    // copy GPR array from system memory
-    assign gpr = dut.soc.mem.mem[dut.soc.MEM_SIZ/4-1 -: 32];
+////////////////////////////////////////////////////////////////////////////////
+// waveforms
+////////////////////////////////////////////////////////////////////////////////
+
+    // write waveform file
+    initial
+    begin
+`ifdef QUESTA
+        $dumpfile("r5p_mouse_soc_comp_top_tb.vcd");
+        $dumpvars(0);
+`else
+        $dumpfile("r5p_mouse_soc_comp_top_tb.fst");
+        $dumpvars(0);
+`endif
+    end
+
+////////////////////////////////////////////////////////////////////////////////
+// netlist timing
+////////////////////////////////////////////////////////////////////////////////
+
+//    initial begin
+//        $sdf_annotate("r5p_mouse_soc_tangnano9k.sdf", dut);
+//    end
 
 endmodule: r5p_mouse_soc_comp_tangnano9k_tb

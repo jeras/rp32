@@ -30,7 +30,7 @@ module r5p_mouse_soc_tangnano9k_tb;
 // RTL DUT instance
 ////////////////////////////////////////////////////////////////////////////////
 
-    r5p_mouse_soc_tangnano9k dut (
+    r5p_mouse_soc_comp_tangnano9k dut (
         .XTAL_IN (XTAL_IN),
         .S       (S),
         .LED     (LED),
