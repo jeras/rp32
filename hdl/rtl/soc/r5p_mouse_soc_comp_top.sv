@@ -114,6 +114,7 @@ module r5p_mouse_soc_comp_top #(
     );
 
     assign tcb_cpu_lck = 1'b0;
+    assign tcb_cpu_byt = 'x;  // driven later by logsize2byteena
 
 ////////////////////////////////////////////////////////////////////////////////
 // instruction fetch/load/store TCB interconnect
