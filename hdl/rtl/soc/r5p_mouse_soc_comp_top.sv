@@ -61,7 +61,7 @@ module r5p_mouse_soc_comp_top #(
 // local signals
 ////////////////////////////////////////////////////////////////////////////////
 
-    // TCB system bus (shared by instruction/load/store)
+    // TCB system bus
     logic           tcb_cpu_vld, tcb_mem_vld, tcb_pb0_vld;
     logic           tcb_cpu_rdy, tcb_mem_rdy, tcb_pb0_rdy;
     logic           tcb_cpu_lck, tcb_mem_lck, tcb_pb0_lck;
@@ -74,7 +74,7 @@ module r5p_mouse_soc_comp_top #(
     logic [DAT-1:0] tcb_cpu_rdt, tcb_mem_rdt, tcb_pb0_rdt;
     logic           tcb_cpu_err, tcb_mem_err, tcb_pb0_err;
 
-    // TCB system bus (shared by instruction/load/store)
+    // TCB system bus
     logic [2    -1:0] tcb_dmx_vld,  tcb_per_vld;
     logic [2    -1:0] tcb_dmx_rdy,  tcb_per_rdy;
     logic [2    -1:0] tcb_dmx_lck,  tcb_per_lck;
